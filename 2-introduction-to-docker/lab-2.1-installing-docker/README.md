@@ -7,7 +7,7 @@ a) Add Docker's official GPG key:
 
 run `sudo apt-get update` and `sudo apt-get install ca-certificates curl`
         <p align="left">
-        <img src="../../images/2/lab2.1/get-certificate.png" width="100%" alt="set signed key to configure docker" />
+        <img src="../../images/2/lab2.1/get-certificate.png" width="60%" alt="set signed key to configure docker" />
         </p>
 
 #### Note:
@@ -30,7 +30,7 @@ its happen because background automatic update ``(unattended-upgr dengan PID 109
 
 b) run `sudo install -m 0755 -d /etc/apt/keyrings` to create directory `/etc/apt/keyrings` with access right `0755 (drwxr-xr-x)` and owned by `root:root` to store GPG keyrings 
     <p align="left">
-        <img src="../../images/2/lab2.1/install-key.png" width="100%" alt="Setup NAT Network" />
+        <img src="../../images/2/lab2.1/install-key.png" width="60%" alt="Setup NAT Network" />
     </p>
 c) run `sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc` to download GPG key from Docker repository for Ubuntu and store it at file `/etc/apt/keyrings/docker.asc`
 
@@ -45,7 +45,7 @@ echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.
 run the script to create lost of APT repository specialy for Docker that set automatically with **CPU architecture**, **Ubuntu version/codename**, and **official GPC Docker**.
 
 <p align="left">
-    <img src="../../images/2/lab2.1/set-signed-key.png" width="100%" alt="Setup NAT Network" />
+    <img src="../../images/2/lab2.1/set-signed-key.png" width="60%" alt="Setup NAT Network" />
 </p>
 
 f) 
@@ -60,13 +60,13 @@ run script below to install docker and its plugins
 sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y
 ```
 <p align="left">
-    <img src="../../images/2/lab2.1/get-docker.png" width="100%" alt="Get Docker and Its Plugins" />
+    <img src="../../images/2/lab2.1/get-docker.png" width="60%" alt="Get Docker and Its Plugins" />
 </p>
 
 run `docker version` to display installed docker version
 
 <p align="left">
-    <img src="../../images/2/lab2.1/docker-version.png" width="100%" alt="Get Docker Version Details" />
+    <img src="../../images/2/lab2.1/docker-version.png" width="60%" alt="Get Docker Version Details" />
 </p>
 
 </details>
@@ -84,7 +84,7 @@ run `docker version` to display installed docker version
 <details>
 <summary><h3 style="display: inline;">4. Add User Into Docker Group</h2></summary>
 <p align="left">
-    <img src="../../images/2/lab2.1/add-user.png" width="100%" alt="Get Docker and Its Plugins" />
+    <img src="../../images/2/lab2.1/add-user.png" width="60%" alt="Get Docker and Its Plugins" />
 </p>
 
 run script above to modify (add) recent $USER (student) to `docker` group and to modifiy access right of file `/var/run/docker.sock` so all users had `access` to `run` and execute file (its also read as `0666` or `-rw-rw-rw`).
@@ -94,7 +94,7 @@ run script above to modify (add) recent $USER (student) to `docker` group and to
 <details>
 <summary><h3 style="display: inline;">5. Test the Docker Installation</h2></summary>
 <p align="left">
-    <img src="../../images/2/lab2.1/docker-test.png" width="100%" alt="Docker Test" />
+    <img src="../../images/2/lab2.1/docker-test.png" width="60%" alt="Docker Test" />
 </p>
 
 the command above is for get and check container image named `hello-world` from registry `registry.adinusa.id/btacademy/hello-world`, then make one container that run on foreground
@@ -105,12 +105,12 @@ the command above is for get and check container image named `hello-world` from 
 <summary><h3 style="display: inline;">6. Display the Downloaded Image</h2></summary>
 
 <p align="left">
-    <img src="../../images/2/lab2.1/display-images.png" width="100%" alt="Display Downloaded Images" />
+    <img src="../../images/2/lab2.1/display-images.png" width="60%" alt="Display Downloaded Images" />
 </p>
 </details>
 
 <details>
-<summary><h3 style="display: inline;">6. Display All Container (active or exit)</h2></summary>
+<summary><h3 style="display: inline;">7. Display All Container (active or exit)</h2></summary>
 
 <p align="left">
     <img src="../../images/2/lab2.1/display-containers.png" width="100%" alt="Display Containers" />
