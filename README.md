@@ -22,8 +22,8 @@ The goal is to develop a solid understanding of containerization and learn how D
 
 | No. | Topic | Status |
 |---|---|---|
-| 01 | Introduction to Container | Planned |
-| 02 | Introduction to Docker | Planned |
+| 01 | Introduction to Container | done |
+| 02 | Introduction to Docker | inprogress |
 | 03 | Managing Docker Container | Planned |
 | 04 | Creating Custom Docker Container Image | Planned |
 | 05 | Docker Compose | Planned |
