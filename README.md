@@ -44,6 +44,7 @@ The goal is to develop a solid understanding of containerization and learn how D
 - Docker CLI
 - Linux / Ubuntu
 - Git & GitHub
+- VirtualBox
 
 ## Repository Structure
 
@@ -52,16 +53,16 @@ docker-fundamentals/
 │
 ├── README.md
 │
-├── 01-introduction-to-containers/
+├── 01-introduction-to-container/
 │   └── README.md
 │
 ├── 02-introduction-to-docker/
 │   └── README.md
 │
-├── 03-managing-docker-containers/
+├── 03-managing-docker-container/
 │   └── README.md
 │
-├── 04-creating-custom-docker-images/
+├── 04-creating-custom-docker-image/
 │   └── README.md
 │
 ├── 05-docker-compose/
@@ -73,16 +74,16 @@ docker-fundamentals/
 ├── 07-docker-swarm-and-portainer/
 │   └── README.md
 │
-├── 08-logging-drivers/
+├── 08-logging-driver/
 │   └── README.md
 │
-├── 09-health-checks/
+├── 09-health-check/
 │   └── README.md
 │
 ├── 10-docker-security/
 │   └── README.md
 │
-├── 11-storage-drivers/
+├── 11-storage-driver/
 │   └── README.md
 │
 ├── 12-logging-and-error-handling/
