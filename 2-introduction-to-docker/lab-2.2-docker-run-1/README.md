@@ -288,3 +288,79 @@ run `docker top CONTAINER_NAME/CONTAINER_ID`
 
 
 ## Practice 2
+
+<details>
+<summary><h3 style="display: inline;">1. Search Image and Run</h2></summary>
+
+_i choose dockerhub_
+
+run `docker search IMAGE_NAME`
+
+<p align="left">
+    <img src="../../images/2/lab2.2/search_image.png" width="80%" alt="Display Container" />
+</p>
+</details>
+
+<details>
+<summary><h3 style="display: inline;">2. Running Image and Expose Port to Host</h2></summary>
+
+run `docker run -d --name CONTAINER_NAME -p HOST_PORT:CONTAINER_PORT IMAGE_FROM_REGISTRY`
+
+run `docker inspect IMAGE_NAME`
+
+
+<p align="left">
+    <img src="../../images/2/lab2.2/run_inspect_image.png" width="80%" alt="Display Container" />
+</p>
+
+`-p 80:80` is to set port 80 to host machine (VM) and set port 80 to container. 
+
+</details>
+
+
+
+<details>
+<summary><h3 style="display: inline;">2. Running Image and Declare Container Port</h2></summary>
+
+run `docker run -d --name CONTAINER_NAME -p HOST_PORT:CONTAINER_PORT IMAGE_FROM_REGISTRY`
+
+
+<p align="left">
+    <img src="../../images/2/lab2.2/run_inspect_image.png" width="80%" alt="Display Container" />
+</p>
+
+`-p 80` is to set port 80 to container and set random port to host. 
+
+</details>
+
+<details>
+<summary><h3 style="display: inline;">3. Browsing Test</h2></summary>
+
+run `curl localhost:$(docker port nginx2 80 | cut -d : -f 2)`
+
+
+<p align="left">
+    <img src="../../images/2/lab2.2/browsing_test.png" width="80%" alt="Display Container" />
+</p>
+
+`docker port nginx2 80` : Menanyakan kepada Docker pemetaan port host untuk port 80 di dalam container nginx2 (misalnya menghasilkan 0.0.0.0:32768 atau 0.0.0.0:49153).
+
+`| cut -d : -f 2` : Memotong hasil docker port menggunakan karakter titik dua (:) sebagai pemisah (-d :) dan mengambil kolom ke-2 (-f 2), sehingga hanya menyisakan nomor port-nya saja (misalnya 32768). (Catatan: jika output docker port memuat baris IPv6 seperti [::]:32768 di baris kedua, gunakan head -n 1 sebelum cut agar hanya mengambil satu baris nomor port).
+
+`$(...) (command substitution)` : Menjalankan perintah di dalamnya terlebih dahulu lalu menyisipkan hasil nomor port-nya ke posisi tersebut.
+
+`curl localhost:...` : Mengakses layanan web Nginx yang berjalan di nginx2 melalui localhost pada port hasil ekstrak tadi.
+</details>
+
+
+<details>
+<summary><h3 style="display: inline;">4. Display Containers and Images</h2></summary>
+
+
+<p align="left">
+    <img src="../../images/2/lab2.2/display_container_images.png" width="100%" alt="Display Container" />
+</p>
+
+</details>
+
+
