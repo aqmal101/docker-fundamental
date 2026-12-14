@@ -1,7 +1,7 @@
 # LAB 2.1 : Installing Docker
 
 <details>
-<summary><h3 style="display: inline;">1. Set Docker's GPG Certificates</h2></summary>
+<summary><h3 style="display: inline;">1. Set Docker's GPG Certificates</h3></summary>
 
 a) Add Docker's official GPG key:
 
@@ -52,7 +52,7 @@ f)
 </details>
 
 <details>
-<summary><h3 style="display: inline;">2. Install and Display Docker Version</h2></summary>
+<summary><h3 style="display: inline;">2. Install and Display Docker Version</h3></summary>
 
 run script below to install docker and its plugins
 
@@ -72,7 +72,7 @@ run `docker version` to display installed docker version
 </details>
 
 <details>
-<summary><h3 style="display: inline;">3. Display the docker installation details.</h2></summary>
+<summary><h3 style="display: inline;">3. Display the docker installation details.</h3></summary>
 
 <p align="center">
     <img src="../../images/2/lab2.1/docker-info1.png" width="45%" alt="Get Docker and Its Plugins" />
@@ -82,7 +82,7 @@ run `docker version` to display installed docker version
 </details>
 
 <details>
-<summary><h3 style="display: inline;">4. Add User Into Docker Group</h2></summary>
+<summary><h3 style="display: inline;">4. Add User Into Docker Group</h3></summary>
 <p align="left">
     <img src="../../images/2/lab2.1/add-user.png" width="60%" alt="Get Docker and Its Plugins" />
 </p>
@@ -92,7 +92,7 @@ run script above to modify (add) recent $USER (student) to `docker` group and to
 </details>
 
 <details>
-<summary><h3 style="display: inline;">5. Test the Docker Installation</h2></summary>
+<summary><h3 style="display: inline;">5. Test the Docker Installation</h3></summary>
 <p align="left">
     <img src="../../images/2/lab2.1/docker-test.png" width="60%" alt="Docker Test" />
 </p>
@@ -102,7 +102,7 @@ the command above is for get and check container image named `hello-world` from 
 </details>
 
 <details>
-<summary><h3 style="display: inline;">6. Display the Downloaded Image</h2></summary>
+<summary><h3 style="display: inline;">6. Display the Downloaded Image</h3></summary>
 
 <p align="left">
     <img src="../../images/2/lab2.1/display-images.png" width="60%" alt="Display Downloaded Images" />
@@ -110,7 +110,7 @@ the command above is for get and check container image named `hello-world` from 
 </details>
 
 <details>
-<summary><h3 style="display: inline;">7. Display All Container (active or exit)</h2></summary>
+<summary><h3 style="display: inline;">7. Display All Container (active or exit)</h3></summary>
 
 <p align="left">
     <img src="../../images/2/lab2.1/display-containers.png" width="100%" alt="Display Containers" />

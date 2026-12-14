@@ -3,7 +3,7 @@
 ## Practice 1
 
 <details>
-<summary><h3 style="display: inline;">1. Search Image Redis form dockerhub or harbor</h2></summary>
+<summary><h3 style="display: inline;">1. Search Image Redis form dockerhub or harbor</h3></summary>
 
 _i choose dockerhub_
 <p align="left">
@@ -12,7 +12,7 @@ _i choose dockerhub_
 </details>
 
 <details>
-<summary><h3 style="display: inline;">2. Running Image Redis</h2></summary>
+<summary><h3 style="display: inline;">2. Running Image Redis</h3></summary>
 a) Run container foreground
 <p align="left">
     <img src="../../images/2/lab2.2/docker-run-foreground.png" width="60%" alt="Run Docker Foreground" />
@@ -24,21 +24,21 @@ b) Run container in background (without and with name)
 </details>
 
 <details>
-<summary><h3 style="display: inline;">3. Display Running Container</h2></summary>
+<summary><h3 style="display: inline;">3. Display Running Container</h3></summary>
 <p align="left">
     <img src="../../images/2/lab2.2/display-running-container.png" width="100%" alt="Display Container" />
 </p>
 </details>
 
 <details>
-<summary><h3 style="display: inline;">4. Display All Docker Container</h2></summary>
+<summary><h3 style="display: inline;">4. Display All Docker Container</h3></summary>
 <p align="left">
     <img src="../../images/2/lab2.2/display-all-container.png" width="100%" alt="Display Container" />
 </p>
 </details>
 
 <details>
-<summary><h3 style="display: inline;">5. Display Container Description</h2></summary>
+<summary><h3 style="display: inline;">5. Display Container Description</h3></summary>
 
 run `docker inspect CONTAINER_NAME/CONTAINER_ID`
 
@@ -257,7 +257,7 @@ student@pod-aqmal101-node01:~$ docker inspect redis1
 </details>
 
 <details>
-<summary><h3 style="display: inline;">6. Display Logs of Docker Container</h2></summary>
+<summary><h3 style="display: inline;">6. Display Logs of Docker Container</h3></summary>
 
 run `docker logs CONTAINER_NAME/CONTAINER_ID`
 
@@ -267,7 +267,7 @@ run `docker logs CONTAINER_NAME/CONTAINER_ID`
 </details>
 
 <details>
-<summary><h3 style="display: inline;">7. Display Live Stream Resource Used of Docker Container</h2></summary>
+<summary><h3 style="display: inline;">7. Display Live Stream Resource Used of Docker Container</h3></summary>
 
 run `docker stats CONTAINER_NAME/CONTAINER_ID`
 
@@ -277,7 +277,7 @@ run `docker stats CONTAINER_NAME/CONTAINER_ID`
 </details>
 
 <details>
-<summary><h3 style="display: inline;">8. Display Running Process of Docker Container & Shutdown</h2></summary>
+<summary><h3 style="display: inline;">8. Display Running Process of Docker Container & Shutdown</h3></summary>
 
 run `docker top CONTAINER_NAME/CONTAINER_ID`
 
@@ -290,7 +290,7 @@ run `docker top CONTAINER_NAME/CONTAINER_ID`
 ## Practice 2
 
 <details>
-<summary><h3 style="display: inline;">1. Search Image and Run</h2></summary>
+<summary><h3 style="display: inline;">1. Search Image and Run</h3></summary>
 
 _i choose dockerhub_
 
@@ -302,7 +302,7 @@ run `docker search IMAGE_NAME`
 </details>
 
 <details>
-<summary><h3 style="display: inline;">2. Running Image and Expose Port to Host</h2></summary>
+<summary><h3 style="display: inline;">2. Running Image and Expose Port to Host</h3></summary>
 
 run `docker run -d --name CONTAINER_NAME -p HOST_PORT:CONTAINER_PORT IMAGE_FROM_REGISTRY`
 
@@ -320,7 +320,7 @@ run `docker inspect IMAGE_NAME`
 
 
 <details>
-<summary><h3 style="display: inline;">2. Running Image and Declare Container Port</h2></summary>
+<summary><h3 style="display: inline;">2. Running Image and Declare Container Port</h3></summary>
 
 run `docker run -d --name CONTAINER_NAME -p HOST_PORT:CONTAINER_PORT IMAGE_FROM_REGISTRY`
 
@@ -334,7 +334,7 @@ run `docker run -d --name CONTAINER_NAME -p HOST_PORT:CONTAINER_PORT IMAGE_FROM_
 </details>
 
 <details>
-<summary><h3 style="display: inline;">3. Browsing Test</h2></summary>
+<summary><h3 style="display: inline;">3. Browsing Test</h3></summary>
 
 run `curl localhost:$(docker port nginx2 80 | cut -d : -f 2)`
 
@@ -354,7 +354,7 @@ run `curl localhost:$(docker port nginx2 80 | cut -d : -f 2)`
 
 
 <details>
-<summary><h3 style="display: inline;">4. Display Containers and Images</h2></summary>
+<summary><h3 style="display: inline;">4. Display Containers and Images</h3></summary>
 
 
 <p align="left">
