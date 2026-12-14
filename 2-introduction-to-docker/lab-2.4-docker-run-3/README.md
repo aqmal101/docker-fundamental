@@ -164,7 +164,18 @@ $ docker stats ch6_wordpress
 
 
 <details>
-<summary><h3 style="display:inline">3. Test Browsing</h3></summary>
-</details>
+<summary><h3 style="display:inline">4. Test Browsing</h3></summary>
 
 Open in browser http://10.10.10.11 then complete the installation
+
+<p align="left">
+    <img src="../../images/2/lab2.4/wordpress1.png" width="100%" alt="Search Redis" />
+</p>
+<p align="left">
+    <img src="../../images/2/lab2.4/wordpress2.png" width="100%" alt="Search Redis" />
+</p>
+<p align="left">
+    <img src="../../images/2/lab2.4/wordpress3.png" width="100%" alt="Search Redis" />
+</p>
+
+</details>
