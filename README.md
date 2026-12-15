@@ -92,10 +92,7 @@ docker-fundamentals/
 ├── 13-lab-challenge/
 │   └── README.md
 │
-└── screenshots/
-    ├── 01-containers/
-    ├── 02-docker/
-    └── ...
+└── images/
 ```
 
 ## Documentation Approach
