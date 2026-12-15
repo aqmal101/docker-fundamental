@@ -9,10 +9,17 @@ The Docker client, implemented by the `docker` command, provides a set of verbs 
 Use these two figures as a reference while you learn about the `docker` command verbs along this course.
 
 ### Verbs that change container state
-![Docker Client Verbs - State](images/3/docker-run-foreground.png)
+![Docker Client Verbs - State](../../images/3/docker-client-verbs-state.png)
+
+
+The Docker client also provides a set of verbs to obtain information about running and
+stopped containers. The following figure shows a Summary of the most commonly used verbs that query information related to Docker containers.
 
 ### Verbs that query container information
-![Docker Client Verbs - Query](images/3/display-running-container.png)
+![Docker Client Verbs - Query](../../images/3/docker-client-verbs-query.png)
+
+Use these two figures as a reference while you learn about the docker command verbs along
+this course.
 
 ## Creating Containers
 The `docker run` command creates a new container from an image and starts a process inside the new container. If the container image is not available locally, this command also tries to download it from the registry.

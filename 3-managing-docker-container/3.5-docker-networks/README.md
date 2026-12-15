@@ -5,7 +5,6 @@ One of the reasons Docker containers and services are so powerful is that you ca
 
 This topic defines some basic Docker networking concepts and prepares you to design and deploy your applications to take full advantage of these capabilities.
 
-![Docker Networking Overview](images/3/docker-networking.png)
 
 ## Network Drivers
 Docker's networking subsystem is pluggable, using drivers. Several drivers exist by default, and provide core networking functionality:
@@ -19,7 +18,6 @@ Docker's networking subsystem is pluggable, using drivers. Several drivers exist
 | **none** | For this container, disables all networking. Usually used in conjunction with a custom network driver. `none` is not available for swarm services. |
 | **Network plugins** | You can install and use third-party network plugins with Docker. These plugins are available from Docker Hub or from third-party vendors. |
 
-![Network Drivers](images/3/network-drivers.png)
 
 ## Network Driver Summary
 
@@ -38,7 +36,7 @@ Bridge networks apply to containers running on the same Docker daemon host. For 
 
 When you start Docker, a default bridge network (also called `bridge`) is created automatically, and newly-started containers connect to it unless otherwise specified. You can also create user-defined custom bridge networks. User-defined bridge networks are superior to the default bridge network.
 
-![Bridge Networks](images/3/bridge-networks.png)
+![Bridge Networks](../../images/3/docker_network_bridge.png)
 
 ## Use Overlay Networks
 The overlay network driver creates a distributed network among multiple Docker daemon hosts. This network sits on top of (overlays) the host-specific networks, allowing containers connected to it (including swarm service containers) to communicate securely when encryption is enabled. Docker transparently handles routing of each packet to and from the correct Docker daemon host and the correct destination container.
@@ -52,7 +50,7 @@ You can create user-defined overlay networks using `docker network create`, in t
 
 Although you can connect both swarm services and standalone containers to an overlay network, the default behaviors and configuration concerns are different. For that reason, the rest of this topic is divided into operations that apply to all overlay networks, those that apply to swarm service networks, and those that apply to overlay networks used by standalone containers.
 
-![Overlay Networks](images/3/overlay-networks.png)
+![Overlay Networks](../../images/3/docker_overlay_network.png)
 
 ## Use Host Networking
 If you use the host network mode for a container, that container's network stack is not isolated from the Docker host (the container shares the host's networking namespace), and the container does not get its own IP-address allocated. For instance, if you run a container which binds to port 80 and you use host networking, the container's application is available on port 80 on the host's IP address.
@@ -69,4 +67,4 @@ The host networking driver only works on Linux hosts, and is not supported on Do
 
 You can also use a host network for a swarm service, by passing `--network host` to the `docker service create` command. In this case, control traffic (traffic related to managing the swarm and the service) is still sent across an overlay network, but the individual swarm service containers send data using the Docker daemon's host network and ports. This creates some extra limitations. For instance, if a service container binds to port 80, only one service container can run on a given swarm node.
 
-![Host Networking](images/3/host-networking.png)
+![Host Networking](../../images/3/docker_host_mode.png)

@@ -3,7 +3,7 @@
 ## About Public Registry
 A registry is a repository or centralized image storage. Images that have been created by people — or that you participate in creating — can be stored in a registry. One of the functions of the registry is centralized image storage; in a registry there will be many images, such as on hub.docker.com, where there are many images of famous stacks such as php, mysql, nginx, python, golang, and others.
 
-![Public Registry Overview](images/3/public-registry.png)
+![Public Registry Overview](../../images/3/dockerhub.png)
 
 ## Docker Registry
 A Docker registry is a storage and distribution system for named Docker images. The same image might have multiple different versions, identified by their tags.
@@ -12,7 +12,7 @@ A Docker registry is organized into Docker repositories, where a repository hold
 
 By default, the Docker engine interacts with DockerHub, Docker's public registry instance. However, it is possible to run on-premise the open-source Docker registry/distribution, as well as a commercially supported version called Docker Trusted Registry. There are other public registries available online.
 
-![Docker Registry](images/3/docker-registry.png)
+![Docker Registry](../../images/3/harbor.png)
 
 ## What is Download Rate Limit on Docker Hub
 Docker Hub limits the number of Docker image downloads ("pulls") based on the account type of the user pulling the image. Pull rate limits are based on individual IP address:
@@ -33,12 +33,10 @@ A Docker private registry is a repository for storing and managing private Docke
 
 A private registry is a great way to keep your images safe and secure. By using a private registry, you can control who has access to your images and ensure that only authorized users can access them. This can be especially important if you are working with sensitive data or images that you do not want to be publicly available.
 
-![Private Registry](images/3/private-registry.png)
 
 ## Harbor
 Harbor is an open source registry that secures artifacts with policies and role-based access control, ensures images are scanned and free from vulnerabilities, and signs images as trusted. Harbor, a CNCF Graduated project, delivers compliance, performance, and interoperability to help you consistently and securely manage artifacts across cloud native compute platforms like Kubernetes and Docker.
 
-![Harbor Registry](images/3/harbor.png)
 
 ## Features of Harbor Registry
 
