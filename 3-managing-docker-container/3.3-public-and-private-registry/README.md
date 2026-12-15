@@ -46,3 +46,4 @@ Harbor is an open source registry that secures artifacts with policies and role-
 - **Content signing and validation**
 - **Image replication across multiple Harbor instances**
 - **Identity integration and role-based access control**
+

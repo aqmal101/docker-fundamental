@@ -24,7 +24,7 @@ this course.
 ## Creating Containers
 The `docker run` command creates a new container from an image and starts a process inside the new container. If the container image is not available locally, this command also tries to download it from the registry.
 
-```bash
+```powershell
 ubuntu@ubuntu20:~$ docker run -d nginx
 Unable to find image 'nginx:latest' locally
 latest: Pulling from library/nginx
@@ -42,7 +42,7 @@ ubuntu@ubuntu20:~$
 ### Running a container in detached mode
 Another important option is to run the container as a daemon, running the containerized process in the background. The `-d` option is responsible for running in detached mode.
 
-```bash
+```powershell
 ubuntu@ubuntu20:~$ docker run -d --name my-nginx-container nginx
 ```
 
@@ -56,7 +56,7 @@ The management Docker commands require an ID or a name. The `docker ps` command 
 
 If desired, the container name can be explicitly defined. The `--name` option is responsible for defining the container name:
 
-```bash
+```powershell
 ubuntu@ubuntu20:~$ docker run -d --name my-nginx-container nginx
 ```
 
@@ -66,7 +66,7 @@ ubuntu@ubuntu20:~$ docker run -d --name my-nginx-container nginx
 ### Overriding the default command
 The container image itself specifies the command to run to start the containerized process, but a different one can be specified after the container image name in `docker run`:
 
-```bash
+```powershell
 ubuntu@ubuntu20:~$ docker run nginx ls /usr
 bin
 games
@@ -86,7 +86,7 @@ The specified command must exist inside the container image.
 ### Running an interactive shell
 Sometimes it is desired to run a container executing a Bash shell. This can be achieved with:
 
-```bash
+```powershell
 ubuntu@ubuntu20:~$ docker run --name my-nginx-container -it nginx /bin/bash
 root@190caba3547d:/#
 ```
@@ -98,14 +98,14 @@ When a container is created, a default command is executed according to what is 
 
 The `docker exec` command starts an additional process inside a running container:
 
-```bash
+```powershell
 ubuntu@ubuntu20:~$ docker exec 5d0c8fa3c1d9 cat /etc/hostname
 5d0c8fa3c1d9
 ```
 
 The previous example used the container ID to execute the command. It is also possible to use the container name:
 
-```bash
+```powershell
 ubuntu@ubuntu20:~$ docker exec my-nginx-container cat /etc/hostname
 5d0c8fa3c1d9
 ```
@@ -115,7 +115,7 @@ Follow this step guide as the instructor shows how to create and manipulate cont
 
 **Step 1.** Run the following command:
 
-```bash
+```powershell
 ubuntu@ubuntu20:~$ docker run --name demo-container nginx dd if=/dev/zero of=/dev/null
 ```
 
@@ -123,7 +123,7 @@ This command downloads the image from the official Docker registry and starts it
 
 **Step 2.** Open a new terminal window from the node VM and check if the container is running:
 
-```bash
+```powershell
 ubuntu@ubuntu20:~$ docker ps
 ```
 
@@ -131,19 +131,19 @@ Some information about the container, including the container name `demo-contain
 
 **Step 3.** Open a new terminal window and stop the container using the provided name:
 
-```bash
+```powershell
 ubuntu@ubuntu20:~$ docker stop demo-container
 ```
 
 **Step 4.** Return to the original terminal window and verify that the container was stopped:
 
-```bash
+```powershell
 ubuntu@ubuntu20:~$ docker ps
 ```
 
 **Step 5.** Start a new container without specifying a name:
 
-```bash
+```powershell
 ubuntu@ubuntu20:~$ docker run nginx
 ```
 
@@ -151,7 +151,7 @@ If a container name is not provided, Docker generates a name for the container a
 
 **Step 6.** Open a terminal window and verify the name that was generated:
 
-```bash
+```powershell
 ubuntu@ubuntu20:~$ docker ps
 CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS               NAMES
 2ef4addadf8b        nginx               "/docker-entrypoint.…"   3 seconds ago       Up 1 second         80/tcp              busy_newton
@@ -161,25 +161,25 @@ The `busy_newton` is the generated name. You probably will have a different name
 
 **Step 7.** Stop the container with the generated name:
 
-```bash
+```powershell
 ubuntu@ubuntu20:~$ docker stop busy_newton
 ```
 
 **Step 8.** Containers can have a default long-running command. For these cases, it is possible to run a container as a daemon using the `-d` option. For example, when a MySQL container is started it creates the databases and keeps the server actively listening on its port. Another example using `dd` as the long-running command is as follows:
 
-```bash
+```powershell
 ubuntu@ubuntu20:~$ docker run --name demo-container-2 -d nginx dd if=/dev/zero of=/dev/null
 ```
 
 Stop the container:
 
-```bash
+```powershell
 ubuntu@ubuntu20:~$ docker stop demo-container-2
 ```
 
 **Step 9.** Another possibility is to run a container to just execute a specific command:
 
-```bash
+```powershell
 ubuntu@ubuntu20:~$ docker run --name demo-container-3 nginx ls /etc
 ```
 
@@ -187,13 +187,13 @@ This command starts a new container, lists all files available in the `/etc` dir
 
 Verify that the container is not running:
 
-```bash
+```powershell
 ubuntu@ubuntu20:~$ docker ps
 ```
 
 **Step 10.** It is possible to run a container in interactive mode. This mode allows for staying in the container when the container runs:
 
-```bash
+```powershell
 ubuntu@ubuntu20:~$ docker run --name demo-container-4 -it nginx /bin/bash
 ```
 
@@ -201,29 +201,88 @@ The `-i` option specifies that this container should run in interactive mode, an
 
 Exit the Bash shell from the container:
 
-```bash
+```powershell
 root@7e202f7faf07:/# exit
 exit
 ```
 
 **Step 11.** Remove all stopped containers from the environment:
 
-```bash
+```powershell
 ubuntu@ubuntu20:~$ docker ps -a
 ubuntu@ubuntu20:~$ docker rm demo-container demo-container-2 demo-container-3 demo-container-4
 ```
 
 Remove the container started without a name. Replace `<container_name>` with the container name from Step 5:
 
-```bash
+```powershell
 ubuntu@ubuntu20:~$ docker rm <container_name>
 ```
 
 **Step 12.** Remove the nginx container image:
 
-```bash
+```powershell
 ubuntu@ubuntu20:~$ docker image ls
 ubuntu@ubuntu20:~$ docker image rm nginx
 ```
 
 This concludes the demonstration.
+
+1. Lihat semua container termasuk yang sudah berhenti:
+   ```powershell
+   docker ps -a
+   ```
+2. Hapus container lama yang sama namanya, atau gunakan nama baru:
+   ```powershell
+   docker rm <nama_container_lama>
+   docker run --name <nama_baru> -d nginx
+   ```
+   Atau tetap gunakan nama lama setelah dihapus:
+   ```powershell
+   docker run --name <nama> -d nginx
+   ```
+
+### Issue: Port Conflict (Host Port Already in Use)
+
+**Gejala:** `docker run -p <port_host>:<port_container>` gagal dengan error `bind: address already in use`.
+**Penyebab:** Port di host sudah digunakan oleh proses lain atau container lain.
+**Penyelesaian:**
+1. Cek proses yang menggunakan port tersebut:
+   ```powershell
+   sudo lsof -i :<port_host>
+   ```
+2. Matikan proses tersebut, atau gunakan port host yang berbeda:
+   ```powershell
+   docker run -d -p <port_host_lain>:<port_container> nginx
+   ```
+
+### Issue: Image Not Found / Pull Failed
+
+**Gejala:** `docker run` atau `docker pull` gagal dengan error `Unable to find image` atau `manifest for <image> not found`.
+**Penyebab:** Nama image atau tag salah, image tidak ada di registry, atau tidak ada koneksi internet ke registry.
+**Penyelesaian:**
+1. Pastikan nama image dan tag benar (contoh: `nginx:latest`, bukan `nginx:latestt`).
+2. Cek apakah image tersedia di Docker Hub atau registry yang digunakan.
+3. Pastikan koneksi internet ke registry stabil, lalu coba pull ulang:
+   ```powershell
+   docker pull <nama_image>:<tag>
+   ```
+
+### Issue: Container Exits Immediately After Start
+
+**Gejala:** Container dibuat dengan `docker run -d` tetapi statusnya langsung `Exited` saat dicek dengan `docker ps`.
+**Penyebab:** Proses utama di dalam container selesai berjalan (tidak ada proses foreground yang tetap running), atau entrypoint gagal.
+**Penyelesaian:**
+1. Lihat log container untuk mengetahui penyebab keluar:
+   ```powershell
+   docker logs <nama_container>
+   ```
+2. Jika ingin container tetap running untuk keperluan uji coba, jalankan perintah yang tidak langsung selesai:
+   ```powershell
+   docker run -d --name <nama> nginx
+   ```
+   atau gunakan `tail -f /dev/null` sebagai command pengganti.
+3. Jika ingin tetap melihat isi container yang sudah exit, gunakan:
+   ```powershell
+   docker start -ai <nama_container>
+   ```

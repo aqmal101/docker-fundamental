@@ -35,14 +35,14 @@ This example assumes that you have two nodes, the first of which is a Docker hos
 
 On the Docker host, install the `vieux/sshfs` plugin:
 
-```bash
+```powershell
 $ docker plugin install --grant-all-permissions vieux/sshfs
 ```
 
 ### Create a Volume Using a Volume Driver
 This example specifies a SSH password, but if the two hosts have shared keys configured, you can omit the password. Each volume driver may have zero or more configurable options, each of which is specified using an `-o` flag:
 
-```bash
+```powershell
 $ docker volume create --driver vieux/sshfs \
   -o sshcmd=test@node2:/home/test \
   -o password=testpassword \
@@ -52,7 +52,7 @@ $ docker volume create --driver vieux/sshfs \
 ### Start a Container Which Creates a Volume Using a Volume Driver
 This example specifies a SSH password, but if the two hosts have shared keys configured, you can omit the password. Each volume driver may have zero or more configurable options. If the volume driver requires you to pass options, you must use the `--mount` flag to mount the volume, rather than `-v`:
 
-```bash
+```powershell
 $ docker run -d \
   --name sshfs-container \
   --volume-driver vieux/sshfs \
@@ -65,7 +65,7 @@ This example shows how you can create an NFS volume when creating a service. Thi
 
 #### NFSv3
 
-```bash
+```powershell
 $ docker service create -d \
   --name nfs-service \
   --mount 'type=volume,source=nfsvolume,target=/app,volume-driver=local,volume-opt=type=nfs,volume-opt=device=:/var/docker-nfs,volume-opt=o=addr=10.0.0.10' \
@@ -74,7 +74,7 @@ $ docker service create -d \
 
 #### NFSv4
 
-```bash
+```powershell
 docker service create -d \
     --name nfs-service \
     --mount 'type=volume,source=nfsvolume,target=/app,volume-driver=local,volume-opt=type=nfs,volume-opt=device=:/var/docker-nfs,"volume-opt=o=addr=10.0.0.10,rw,nfsvers=4,async"' \
@@ -84,7 +84,7 @@ docker service create -d \
 ### Create CIFS/Samba Volumes
 You can mount a Samba share directly in Docker without configuring a mount point on the host:
 
-```bash
+```powershell
 docker volume create \
     --driver local \
     --opt type=cifs \
@@ -102,7 +102,7 @@ Volumes are useful for backups, restores, and migrations. Use the `--volumes-fro
 ### Backup a Container
 For example, create a new container named `dbstore`:
 
-```bash
+```powershell
 $ docker run -v /dbdata --name dbstore ubuntu /bin/bash
 ```
 
@@ -112,7 +112,7 @@ Then in the next command, we:
 2. Mount a local host directory as `/backup`
 3. Pass a command that tars the contents of the `dbdata` volume to a `backup.tar` file inside our `/backup` directory.
 
-```bash
+```powershell
 $ docker run --rm --volumes-from dbstore -v $(pwd):/backup ubuntu tar cvf /backup/backup.tar /dbdata
 ```
 
@@ -123,13 +123,13 @@ With the backup just created, you can restore it to the same container, or anoth
 
 For example, create a new container named `dbstore2`:
 
-```bash
+```powershell
 $ docker run -v /dbdata --name dbstore2 ubuntu /bin/bash
 ```
 
 Then un-tar the backup file in the new container's data volume:
 
-```bash
+```powershell
 $ docker run --rm --volumes-from dbstore2 -v $(pwd):/backup ubuntu bash -c "cd /dbdata && tar xvf /backup/backup.tar --strip 1"
 ```
 
@@ -146,13 +146,14 @@ A Docker data volume persists after a container is deleted. There are two types 
 ### Remove Anonymous Volumes
 To automatically remove anonymous volumes, use the `--rm` option. For example, this command creates an anonymous `/foo` volume. When the container is removed, the Docker Engine removes the `/foo` volume but not the `awesome` volume:
 
-```bash
+```powershell
 $ docker run --rm -v /foo -v awesome:/bar busybox top
 ```
 
 ### Remove All Volumes
 To remove all unused volumes and free up space:
 
-```bash
+```powershell
 $ docker volume prune
 ```
+

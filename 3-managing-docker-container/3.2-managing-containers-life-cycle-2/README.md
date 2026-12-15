@@ -23,7 +23,7 @@ The `docker ps` command is responsible for listing running containers.
 
 Stopped containers are not discarded immediately. Their local file systems and other states are preserved so they can be inspected for post-mortem analysis. Option `-a` lists all containers, including containers that were not discarded yet:
 
-```bash
+```powershell
 ubuntu@ubuntu20:~$ docker ps -a
 CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS                      PORTS               NAMES
 2ef4addadf8b        nginx               "/docker-entrypoint.…"   18 hours ago        Exited (137) 18 hours ago                       busy_newton
@@ -35,7 +35,7 @@ CONTAINER ID        IMAGE               COMMAND                  CREATED        
 ### Inspecting Containers (`docker inspect`)
 `docker inspect` is responsible for listing metadata about a running or stopped container. The command produces a JSON output:
 
-```bash
+```powershell
 ubuntu@ubuntu20:~$ docker inspect my-nginx-container
 [
     {
@@ -65,7 +65,7 @@ ubuntu@ubuntu20:~$ docker inspect my-nginx-container
 
 This command allows formatting of the output string using the given Go template with the `-f` option. For example, to retrieve only the IP address, the following command can be executed:
 
-```bash
+```powershell
 ubuntu@ubuntu20:~$ docker inspect -f '{{.Name}} - {{.NetworkSettings.IPAddress }}' $(docker ps -aq)
 /busy_newton - 
 /my-nginx-container - 172.17.0.2
@@ -76,7 +76,7 @@ ubuntu@ubuntu20:~$ docker inspect -f '{{.Name}} - {{.NetworkSettings.IPAddress }
 ### Stopping Containers (`docker stop`)
 `docker stop` is responsible for stopping a running container gracefully:
 
-```bash
+```powershell
 $ docker stop my-nginx-container
 ```
 
@@ -87,13 +87,13 @@ Using `docker stop` is easier than finding the container start process on the ho
 ### Killing Containers (`docker kill`)
 `docker kill` is responsible for stopping a running container forcefully:
 
-```bash
+```powershell
 $ docker kill my-nginx-container
 ```
 
 It is possible to specify the signal with the `-s` option:
 
-```bash
+```powershell
 $ docker kill -s SIGKILL my-nginx-container
 ```
 
@@ -115,7 +115,7 @@ The following signals are available:
 ### Restarting Containers (`docker restart`)
 `docker restart` is responsible for restarting a stopped container:
 
-```bash
+```powershell
 $ docker restart my-nginx-container
 ```
 
@@ -126,19 +126,19 @@ The `docker restart` command creates a new container with the same container ID,
 ### Removing Containers (`docker rm`)
 `docker rm` is responsible for deleting a container, discarding its state and filesystem:
 
-```bash
+```powershell
 $ docker rm my-nginx-container
 ```
 
 It is possible to delete all containers at the same time. The `docker ps` command has the `-q` option that returns only the ID of the containers. This list can be passed to the `docker rm` command:
 
-```bash
+```powershell
 $ docker rm $(docker ps -aq)
 ```
 
 Before deleting all containers, all running containers must be stopped. It is possible to stop all containers with:
 
-```bash
+```powershell
 $ docker stop $(docker ps -q)
 ```
 
@@ -152,7 +152,7 @@ Follow this guide as the instructor shows how to manage a container.
 
 **Step 1.** Run the following command:
 
-```bash
+```powershell
 $ docker run --name demo-container -d nginx
 ```
 
@@ -160,25 +160,25 @@ This command will start an nginx container as a daemon.
 
 **Step 2.** List all running containers:
 
-```bash
+```powershell
 $ docker ps
 ```
 
 **Step 3.** Stop the container with the following command:
 
-```bash
+```powershell
 $ docker stop demo-container
 ```
 
 **Step 4.** Verify that the container is not running:
 
-```bash
+```powershell
 $ docker ps
 ```
 
 **Step 5.** Run a new container with the same name:
 
-```bash
+```powershell
 $ docker run --name demo-container -d nginx
 ```
 
@@ -186,25 +186,25 @@ A conflict error is displayed. Remember that a stopped container is not discarde
 
 **Step 6.** It is possible to list all containers with the following command:
 
-```bash
+```powershell
 $ docker ps -a
 ```
 
 **Step 7.** Start a new nginx container:
 
-```bash
+```powershell
 $ docker run --name demo-1-nginx -d nginx
 ```
 
 **Step 8.** An important feature is the ability to list metadata about a running or stopped container. The following command returns the metadata:
 
-```bash
+```powershell
 $ docker inspect demo-1-nginx
 ```
 
 **Step 9.** It is possible to format and retrieve a specific item from the inspect command. To retrieve the `IPAddress` attribute from the `NetworkSettings` object, use the following command:
 
-```bash
+```powershell
 $ docker inspect -f '{{ .NetworkSettings.IPAddress }}' demo-1-nginx
 ```
 
@@ -212,20 +212,20 @@ Make a note about the IP address from this container. It will be necessary for a
 
 **Step 10.** Run the following command to access the container bash:
 
-```bash
+```powershell
 $ docker exec -it demo-1-nginx /bin/bash
 ```
 
 **Step 11.** Create a new HTML file on the container and exit:
 
-```bash
+```powershell
 root@e994cd7b1c5e:/# echo "This is my web nginx1." > /usr/share/nginx/html/adinusa.html
 root@e994cd7b1c5e:/# exit
 ```
 
 **Step 12.** Using the IP address from Step 8, try to access the previously created page:
 
-```bash
+```powershell
 $ curl IP:80/adinusa.html
 ```
 
@@ -237,13 +237,13 @@ The following output is displayed:
 
 **Step 13.** It is possible to restart the container with the following command:
 
-```bash
+```powershell
 $ docker restart demo-1-nginx
 ```
 
 **Step 14.** When the container is restarted, the data is preserved. Verify the IP address from the restarted container and check that the `adinusa` page is still available:
 
-```bash
+```powershell
 $ docker inspect demo-1-nginx | grep IPAddress
 
 $ curl IP:80/adinusa.html
@@ -251,19 +251,19 @@ $ curl IP:80/adinusa.html
 
 **Step 15.** Stop the HTTP container:
 
-```bash
+```powershell
 $ docker stop demo-1-nginx
 ```
 
 **Step 16.** Start a new HTTP container:
 
-```bash
+```powershell
 $ docker run --name demo-2-nginx -d nginx
 ```
 
 **Step 17.** Verify the IP address from the new container and check if the `adinusa` page is available:
 
-```bash
+```powershell
 $ docker inspect demo-2-nginx | grep IPAddress
 
 $ curl IP:80/adinusa.html
@@ -273,7 +273,7 @@ The page is not available because this page was created just for the previous co
 
 **Step 18.** In case of a freeze, it is possible to kill a container like any process. The following command will kill a container:
 
-```bash
+```powershell
 $ docker kill demo-2-nginx
 ```
 
@@ -281,7 +281,7 @@ This command kills the container with the `SIGKILL` signal. It is possible to sp
 
 **Step 19.** Containers can be removed, discarding their state and filesystem. It is possible to remove a container by name or by its ID. Remove the `demo-1-nginx` container:
 
-```bash
+```powershell
 $ docker ps -a
 
 $ docker rm demo-1-nginx
@@ -289,25 +289,25 @@ $ docker rm demo-1-nginx
 
 **Step 20.** It is also possible to remove all containers at the same time. The `-q` option returns the list of container IDs and the `docker rm` accepts a list of IDs to remove all containers:
 
-```bash
+```powershell
 $ docker rm $(docker ps -aq)
 ```
 
 **Step 21.** Verify that all containers were removed:
 
-```bash
+```powershell
 $ docker ps -a
 ```
 
 **Step 22.** Clean up the images downloaded by running the following from a terminal window:
 
-```bash
+```powershell
 $ docker rmi nginx
 ```
 
 OR
 
-```bash
+```powershell
 $ docker image rm nginx
 ```
 

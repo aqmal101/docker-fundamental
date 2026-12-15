@@ -49,6 +49,34 @@
 
 </details>
 
+## Troubleshooting
+
+### Issue: Volume Not Mounted / Container Cannot Access Volume Data
+
+**Gejala:** Data yang ditulis di container tidak muncul di volume (atau sebaliknya), atau container gagal start saat mount volume.
+**Penyebab:** Path volume salah, volume belum dibuat, atau container tidak benar-benar mounting volume yang dimaksud.
+**Penyelesaian:**
+1. Pastikan volume sudah dibuat sebelum di-mount:
+   ```powershell
+   docker volume create <nama_volume>
+   ```
+2. Verifikasi volume terpasang pada container:
+   ```powershell
+   docker inspect <nama_container> | grep -A 10 Mounts
+   ```
+3. Pastikan source dan target path pada `-v` atau `--mount` sudah benar.
+
+### Issue: Container Not Running After Volume Mount
+
+**Gejala:** Container exit segera setelah dijalankan dengan volume mount.
+**Penyebab:** Permission error pada direktori volume, atau entrypoint container mencoba mengakses path yang tidak bisa ditulis.
+**Penyelesaian:**
+1. Cek log container:
+   ```powershell
+   docker logs <nama_container>
+   ```
+2. Pastikan owner direktori volume di host dapat diakses oleh user di container.
+
 
 
 
