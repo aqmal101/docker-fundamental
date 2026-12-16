@@ -2,89 +2,107 @@
 
 > Execute in Node1
 
-Display a list of networks on the current docker network.
+#### 1. Display a list of networks on the current docker network.
 
 ```powershell
-sudo docker network ls
+$ sudo docker network ls
 ```
+![Display List Network](../../images/3/lab3.5/list_network.png)
 
-Run 2 alpine container running ash shell.
+
+#### 2. Run 2 alpine container running ash shell.
 
 ```powershell
-docker run -dit --name alpine1 registry.adinusa.id/btacademy/alpine ash
-docker run -dit --name alpine2 registry.adinusa.id/btacademy/alpine ash
-docker container ls
+$ docker run -dit --name alpine1 registry.adinusa.id/btacademy/alpine ash
+$ docker run -dit --name alpine2 registry.adinusa.id/btacademy/alpine ash
+$ docker container ls
 ```
+- `ash` : Perintah utama yang dijalankan di dalam container (menggantikan perintah default image jika ada), yaitu shell ash yang ringan pada Alpine Linux.
+
+![Run Containers](../../images/3/lab3.5/run_2_alpine.png)
 
 
-Create a new docker network and attach it to the alpine1 container.
+#### 3. Create a new docker network and attach it to the alpine1 container.
 
 ```powershell
-docker network create --driver bridge bridge1
-docker network connect bridge1 alpine1
+$ docker network create --driver bridge bridge1
+$ docker network connect bridge1 alpine1
 ```
+![Create and Connect Network](../../images/3/lab3.5/create_connect_network.png)
 
 
-Check the IP address of the alpine2 container.
+#### 4. Check the IP address of the alpine2 container.
 
 ```powershell
-docker inspect alpine2  | jq -r '.[].NetworkSettings.Networks.bridge.IPAddress'
+$ docker inspect alpine2  | jq -r '.[].NetworkSettings.Networks.bridge.IPAddress'
 ```
+![Display IP alpine2](../../images/3/lab3.5/ip_alpine2.png)
 
+- `jq`: Program pemroses JSON.
 
-Access to alpine1 container.
+- `-r` (raw output): Menghilangkan tanda kutip ganda ("...") pada hasil string dan mengubah karakter escape (seperti \n) menjadi baris baru.
+
+#### 5. Access to alpine1 container.
 
 ```powershell
-docker exec -it alpine1 sh
+$ docker exec -it alpine1 sh
 ```
+![Access alpine1](../../images/3/lab3.5/access_alpine1.png)
 
 
-Display the IP address of container alpine1.
+#### 6. Display the IP address of container alpine1.
 
 ```powershell
 ip add
 ```
+![List of alpine1 IP Address](../../images/3/lab3.5/ip_add_alpine1.png)
 
 
-Ping test to the internet on container alpine1 (Success).
+#### 7. Ping test to the internet on container alpine1 (Success).
 
 ```powershell
 ping -c 3 8.8.8.8
 ```
+![List of alpine1 IP Address](../../images/3/lab3.5/ip_add_alpine1.png)
 
-
-Ping test to IP Address of alpine2 container (Success).
+#### 8. Ping test to IP Address of alpine2 container (Success).
 
 ```powershell
-ping -c 3 172.17.X.X
+ping -c 3 172.17.0.7
 ```
 
-
-Ping test to name of alpine2 container (failed).
+#### 9. Ping test to name of alpine2 container (failed).
 
 ```powershell
 ping -c 3 alpine2
 ```
+![ping test to name alpine2 container](../../images/3/lab3.5/alpine1_ping_alpine2_name.png)
+
+- Jaringan bridge bawaan (`default bridge`) tidak menerjemahkan nama container ke IP: Pada jaringan bridge bawaan Docker, komunikasi antar-IP bisa berjalan jika routing & iptables aktif, tetapi DNS internal Docker tidak otomatis mendaftarkan nama container pada default bridge (kecuali menggunakan opsi `--link` yang sudah usang/lama).
+
+- Resolusi nama otomatis hanya ada di user-defined bridge network: Jika Anda membuat jaringan sendiri (misalnya `docker network create ...`) dan menghubungkan `alpine1` serta `alpine2` ke jaringan yang sama, Docker menjalankan DNS internal sehingga `alpine1` bisa memanggil `alpine2` lewat nama container-nya.
+
 
 Exit from container alpine1 CTRL + D.
 
 
-Add network bridge1 to container alpine2.
+#### 10. Add network bridge1 to container alpine2.
 
 ```powershell
-docker network connect bridge1 alpine2
+$ docker network connect bridge1 alpine2
 ```
+![Connect bridge to alpine2](../../images/3/lab3.5/connect_brigde_alpine2_after.png)
 
-Access to alpine1 container.
+#### 11. Access to alpine1 container.
 
 ```powershell
-docker exec -it alpine1 sh
+$ docker exec -it alpine1 sh
 ```
 
-
-Ping test using domain (success).
+#### 12. Ping test using domain (success).
 ```powershell
 ping -c 3 alpine2
 ```
+![ping test to name alpine2](../../images/3/lab3.5/alpine1_ping_alpine2_name.png)
 
 Exit from container alpine1 Press Ctrl+D.
