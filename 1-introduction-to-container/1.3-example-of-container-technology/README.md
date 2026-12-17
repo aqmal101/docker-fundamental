@@ -14,7 +14,7 @@ Docker provides tooling and a platform to manage the lifecycle of your container
 - The container becomes the unit for distributing and testing your application.
 - When you're ready, deploy your application into production as a container or an orchestrated service — the same whether you're on-premises, in the cloud, or using a hybrid model.
 
-![Docker](../../images/docker.png)
+![Docker](../../images/1/docker.png)
 
 ## What is Podman?
 
@@ -24,7 +24,7 @@ Podman containers can run as root or as a non-privileged user. Podman manages th
 
 There is a RESTful API to manage containers, plus a remote Podman client for Linux, Mac, and Windows. The RESTful service is Linux-only.
 
-![Podman](../../images/podman.png)
+![Podman](../../images/1/podman.png)
 
 ## What is LXC?
 
@@ -43,7 +43,7 @@ Current LXC uses the following kernel features to contain processes:
 
 LXC containers are often seen as a middle ground between a chroot and a full virtual machine. The goal of LXC is to create an environment as close as possible to a standard Linux installation without needing a separate kernel.
 
-![LXC](../../images/lxc.png)
+![LXC](../../images/1/lxc.png)
 
 ### Components
 
@@ -64,4 +64,4 @@ When using LXD, you manage your instances (containers and VMs) with a simple com
 
 The LXD project was founded and is currently led by Canonical Ltd., with contributions from a range of individuals and organizations.
 
-![LXD](../../images/lxd.png)
+![LXD](../../images/1/lxd.png)

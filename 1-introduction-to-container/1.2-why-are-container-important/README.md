@@ -9,7 +9,7 @@ Due to the fact that container images are immutable, it is easy to have them sca
 
 Another way to make our software supply chain more secure is to have our containers use a content trust. A content trust basically ensures that the author of a container image is who they pretend to be and that the consumer of the container image has a guarantee that the image has not been tampered with in transit. The latter is known as a man-in-the-middle (MITM) attack.
 
-![Containerization](../../images/containerization.png)
+![Containerization](../../images/1/containerization.png)
 
 Everything I have just said is, of course, technically also possible without using containers, but since containers introduce a globally accepted standard, they make it so much easier to implement these best practices and enforce them.
 
