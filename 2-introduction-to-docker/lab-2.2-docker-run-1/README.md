@@ -2,43 +2,31 @@
 
 ## Practice 1
 
-<details>
-<summary><h3 style="display: inline;">1. Search Image Redis form dockerhub or harbor</h3></summary>
+#### 1. Search Image Redis form dockerhub or harbor
 
 _i choose dockerhub_
-<p align="left">
-    <img src="../../images/2/lab2.2/search-redis.png" width="60%" alt="Search Redis" />
-</p>
-</details>
 
-<details>
-<summary><h3 style="display: inline;">2. Running Image Redis</h3></summary>
+![Search Redis Image](../../images/2/lab2.2/search-redis.png)
+
+#### 2. Running Image Redis
+
 a) Run container foreground
-<p align="left">
-    <img src="../../images/2/lab2.2/docker-run-foreground.png" width="60%" alt="Run Docker Foreground" />
-</p>
+
+![Run Docker Foreground](../../images/2/lab2.2/docker-run-foreground.png)
+
 b) Run container in background (without and with name)
-<p align="left">
-    <img src="../../images/2/lab2.2/docker-run-background.png" width="60%" alt="Run Docker Background" />
-</p>
-</details>
 
-<details>
-<summary><h3 style="display: inline;">3. Display Running Container</h3></summary>
-<p align="left">
-    <img src="../../images/2/lab2.2/display-running-container.png" width="100%" alt="Display Container" />
-</p>
-</details>
+![Run Docker Background](../../images/2/lab2.2/docker-run-background.png)
 
-<details>
-<summary><h3 style="display: inline;">4. Display All Docker Container</h3></summary>
-<p align="left">
-    <img src="../../images/2/lab2.2/display-all-container.png" width="100%" alt="Display Container" />
-</p>
-</details>
+#### 3. Display Running Container
 
-<details>
-<summary><h3 style="display: inline;">5. Display Container Description</h3></summary>
+![Display Running Container](../../images/2/lab2.2/display-running-container.png)
+
+#### 4. Display All Docker Container
+
+![Display All Container](../../images/2/lab2.2/display-all-container.png)
+
+#### 5. Display Container Description
 
 run `docker inspect CONTAINER_NAME/CONTAINER_ID`
 
@@ -57,7 +45,6 @@ student@pod-aqmal101-node01:~$ docker inspect redis1
             "Running": false,
             "Paused": false,
             "Restarting": false,
-            "OOMKilled": false,
             "Dead": false,
             "Pid": 0,
             "ExitCode": 0,
@@ -107,9 +94,6 @@ student@pod-aqmal101-node01:~$ docker inspect redis1
             "ExtraHosts": null,
             "GroupAdd": null,
             "IpcMode": "private",
-            "Cgroup": "",
-            "Links": null,
-            "OomScoreAdj": 0,
             "PidMode": "",
             "Privileged": false,
             "PublishAllPorts": false,
@@ -254,94 +238,57 @@ student@pod-aqmal101-node01:~$ docker inspect redis1
 ]
 ```
 
-</details>
-
-<details>
-<summary><h3 style="display: inline;">6. Display Logs of Docker Container</h3></summary>
+#### 6. Display Logs of Docker Container
 
 run `docker logs CONTAINER_NAME/CONTAINER_ID`
 
-<p align="left">
-    <img src="../../images/2/lab2.2/display-docker-logs.png" width="100%" alt="Display Container" />
-</p>
-</details>
+![Display Docker Logs](../../images/2/lab2.2/display-docker-logs.png)
 
-<details>
-<summary><h3 style="display: inline;">7. Display Live Stream Resource Used of Docker Container</h3></summary>
+#### 7. Display Live Stream Resource Used of Docker Container
 
 run `docker stats CONTAINER_NAME/CONTAINER_ID`
 
-<p align="left">
-    <img src="../../images/2/lab2.2/docker-stats.png" width="100%" alt="Display Container" />
-</p>
-</details>
+![Docker Stats](../../images/2/lab2.2/docker-stats.png)
 
-<details>
-<summary><h3 style="display: inline;">8. Display Running Process of Docker Container & Shutdown</h3></summary>
+#### 8. Display Running Process of Docker Container & Shutdown
 
 run `docker top CONTAINER_NAME/CONTAINER_ID`
 
-<p align="left">
-    <img src="../../images/2/lab2.2/docker-top-stop.png" width="100%" alt="Display Container" />
-</p>
-</details>
-
+![Docker Top Stop](../../images/2/lab2.2/docker-top-stop.png)
 
 ## Practice 2
 
-<details>
-<summary><h3 style="display: inline;">1. Search Image and Run</h3></summary>
+#### 1. Search Image and Run
 
 _i choose dockerhub_
 
 run `docker search IMAGE_NAME`
 
-<p align="left">
-    <img src="../../images/2/lab2.2/search_image.png" width="80%" alt="Display Container" />
-</p>
-</details>
+![Search Image](../../images/2/lab2.2/search_image.png)
 
-<details>
-<summary><h3 style="display: inline;">2. Running Image and Expose Port to Host</h3></summary>
+#### 2. Running Image and Expose Port to Host
 
 run `docker run -d --name CONTAINER_NAME -p HOST_PORT:CONTAINER_PORT IMAGE_FROM_REGISTRY`
 
 run `docker inspect IMAGE_NAME`
 
+![Run Inspect Image](../../images/2/lab2.2/run_inspect_image.png)
 
-<p align="left">
-    <img src="../../images/2/lab2.2/run_inspect_image.png" width="80%" alt="Display Container" />
-</p>
+`-p 80:80` is to set port 80 to host machine (VM) and set port 80 to container.
 
-`-p 80:80` is to set port 80 to host machine (VM) and set port 80 to container. 
-
-</details>
-
-
-
-<details>
-<summary><h3 style="display: inline;">2. Running Image and Declare Container Port</h3></summary>
+#### 3. Running Image and Declare Container Port
 
 run `docker run -d --name CONTAINER_NAME -p HOST_PORT:CONTAINER_PORT IMAGE_FROM_REGISTRY`
 
+![Run Inspect Image](../../images/2/lab2.2/run_inspect_image.png)
 
-<p align="left">
-    <img src="../../images/2/lab2.2/run_inspect_image.png" width="80%" alt="Display Container" />
-</p>
+`-p 80` is to set port 80 to container and set random port to host.
 
-`-p 80` is to set port 80 to container and set random port to host. 
-
-</details>
-
-<details>
-<summary><h3 style="display: inline;">3. Browsing Test</h3></summary>
+#### 4. Browsing Test
 
 run `curl localhost:$(docker port nginx2 80 | cut -d : -f 2)`
 
-
-<p align="left">
-    <img src="../../images/2/lab2.2/browsing_test.png" width="80%" alt="Display Container" />
-</p>
+![Browsing Test](../../images/2/lab2.2/browsing_test.png)
 
 `docker port nginx2 80` : Menanyakan kepada Docker pemetaan port host untuk port 80 di dalam container nginx2 (misalnya menghasilkan 0.0.0.0:32768 atau 0.0.0.0:49153).
 
@@ -350,17 +297,7 @@ run `curl localhost:$(docker port nginx2 80 | cut -d : -f 2)`
 `$(...) (command substitution)` : Menjalankan perintah di dalamnya terlebih dahulu lalu menyisipkan hasil nomor port-nya ke posisi tersebut.
 
 `curl localhost:...` : Mengakses layanan web Nginx yang berjalan di nginx2 melalui localhost pada port hasil ekstrak tadi.
-</details>
 
+#### 5. Display Containers and Images
 
-<details>
-<summary><h3 style="display: inline;">4. Display Containers and Images</h3></summary>
-
-
-<p align="left">
-    <img src="../../images/2/lab2.2/display_container_images.png" width="100%" alt="Display Container" />
-</p>
-
-</details>
-
-
+![Display Container Images](../../images/2/lab2.2/display_container_images.png)

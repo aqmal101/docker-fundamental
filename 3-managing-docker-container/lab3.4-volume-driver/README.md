@@ -13,8 +13,7 @@ $ echo "Hello Adinusa!" > /share/index.html
 ```
 - `chmod 777` = merubah hak akses direktori jadi semua (owner, group, other) bisa create, read, execute (`-rwxrwxrwx`) 
 
-![IP Volume](../../images/3/lab3.4/create_dir.png)
-
+![Create Directory /share](../../images/3/lab3.4/create_dir.png)
 
 > Execute in Node1
 
@@ -36,8 +35,7 @@ $ docker plugin ls
 
 > Note: Make Sure node01 can ssh passwordless to User student In node02
 
-![IP Volume](../../images/3/lab3.4/set_plugin.png)
-
+![Configure sshfs Plugin](../../images/3/lab3.4/set_plugin.png)
 
 #### 3. Creating docker volume with driver sshfs.
 
@@ -45,8 +43,7 @@ $ docker plugin ls
 $ docker volume create --driver vieux/sshfs -o sshcmd=student@10.7.7.20:/share  -o allow_other sshvolume
 ```
 
-![IP Volume](../../images/3/lab3.4/create_vol.png)
-
+![Create SSHFS Volume](../../images/3/lab3.4/create_vol.png)
 
 - `docker volume create` : Membuat volume Docker baru tanpa harus langsung menjalankan container.
 
@@ -58,17 +55,15 @@ $ docker volume create --driver vieux/sshfs -o sshcmd=student@10.7.7.20:/share  
 
 - `sshvolume` : Nama volume yang akan dibuat dan kemudian dapat dipanggil lewat -v sshvolume:/path/di/container atau --mount type=volume,src=sshvolume,target=/path/di/container.
 
-
 #### 4. Test running container with the volume.
 
 ```powershell
 $ docker run -d --name=nginxtest-sshfs -p 8090:80 -v sshvolume:/usr/share/nginx/html registry.adinusa.id/btacademy/nginx:latest
 ```
 
-![alt text](../../images/3/lab3.4/run_container_with_vol.png)
+![Run Container with SSHFS Volume](../../images/3/lab3.4/run_container_with_vol.png)
 
 - `-v sshvolume:/usr/share/nginx/html` : Memasang named volume sshvolume (dalam mode read-write secara default) ke /usr/share/nginx/html di dalam container agar konten statis Nginx berasal dari volume tersebut.
-
 
 #### 5. Test browsing.
 
@@ -77,4 +72,4 @@ $ docker ps
 $ curl http://localhost:8090
 ```
 
-![alt text](../../images/3/lab3.4/curl.png)
+![Test Browsing Nginx on Port 8090](../../images/3/lab3.4/curl.png)

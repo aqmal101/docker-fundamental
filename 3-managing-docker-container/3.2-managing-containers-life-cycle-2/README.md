@@ -6,8 +6,6 @@ After completing this section, students should be able to manage running and sto
 ## Managing Containers
 Docker provides the following commands to manage containers:
 
-![Container Management Overview](images/3/container-management.png)
-
 ### Listing Containers (`docker ps`)
 The `docker ps` command is responsible for listing running containers.
 
@@ -29,8 +27,6 @@ CONTAINER ID        IMAGE               COMMAND                  CREATED        
 2ef4addadf8b        nginx               "/docker-entrypoint.…"   18 hours ago        Exited (137) 18 hours ago                       busy_newton
 9aa8f1ff1c03        nginx               "/docker-entrypoint.…"   21 hours ago        Up 21 hours                 80/tcp              my-nginx-container
 ```
-
-![Listing Containers](images/3/docker-ps.png)
 
 ### Inspecting Containers (`docker inspect`)
 `docker inspect` is responsible for listing metadata about a running or stopped container. The command produces a JSON output:
@@ -71,8 +67,6 @@ ubuntu@ubuntu20:~$ docker inspect -f '{{.Name}} - {{.NetworkSettings.IPAddress }
 /my-nginx-container - 172.17.0.2
 ```
 
-![Inspecting Containers](images/3/docker-inspect.png)
-
 ### Stopping Containers (`docker stop`)
 `docker stop` is responsible for stopping a running container gracefully:
 
@@ -81,8 +75,6 @@ $ docker stop my-nginx-container
 ```
 
 Using `docker stop` is easier than finding the container start process on the host OS and killing it.
-
-![Stopping Containers](images/3/docker-stop.png)
 
 ### Killing Containers (`docker kill`)
 `docker kill` is responsible for stopping a running container forcefully:
@@ -110,8 +102,6 @@ The following signals are available:
 | SIGUSR1 | Terminate process | User-defined signal 1 |
 | SIGUSR2 | Terminate process | User-defined signal 2 |
 
-![Killing Containers](images/3/docker-kill.png)
-
 ### Restarting Containers (`docker restart`)
 `docker restart` is responsible for restarting a stopped container:
 
@@ -120,8 +110,6 @@ $ docker restart my-nginx-container
 ```
 
 The `docker restart` command creates a new container with the same container ID, reusing the stopped container state and filesystem.
-
-![Restarting Containers](images/3/docker-restart.png)
 
 ### Removing Containers (`docker rm`)
 `docker rm` is responsible for deleting a container, discarding its state and filesystem:
@@ -144,8 +132,6 @@ $ docker stop $(docker ps -q)
 
 > **Note**
 > The commands `docker inspect`, `docker stop`, `docker kill`, `docker restart`, and `docker rm` can use the container ID instead of the container name.
-
-![Removing Containers](images/3/docker-rm.png)
 
 ## Demonstration: Managing a Container
 Follow this guide as the instructor shows how to manage a container.

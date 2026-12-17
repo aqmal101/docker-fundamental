@@ -7,11 +7,11 @@ Virtual machines (VMs) are an abstracton of physical hardware turning one server
 ## Difference Between VM and Container
 Now, let's take a look at the differences between Containers and typical virtual machine environments. The following diagram demonstrates the difference between a dedicated, bare-metal server and a server running virtual machines :
 
-![LXC](../../images/dedicated-virtual-machine.png)
+![Dedicated Virtual Machine](../../images/dedicated-virtual-machine.png)
 
 As you can see, for a dedicated machine we have three applications, all sharing the same orange software stack. Running virtual machines allow us to run three applications, running two completely different software stacks. The following diagram shows the same orange and green applications running in containers using Docker :
 
-![LXC](../../images/containers.png)
+![Containers with Docker](../../images/containers.png)
 
 This diagram gives us a lot of insight into the biggest key benefit of Docker, that is, there is no need for a complete operating system every time we need to bring up a new container, which cuts down on the overall size of containers. Since almost all the versions of Linux use the standard kernel models, Docker relies on using the host operating system's Linux kernel for the operating system it was built upon, such as Red Hat, CentOS, and Ubuntu.
 

@@ -2,44 +2,29 @@
 
 ## Practice 3
 
-<details>
-<summary><h3 style="display: inline;">1. Running Image Expose to Port 8080 and 8081</h3></summary>
+#### 1. Running Image Expose to Port 8080 and 8081
 
+```powershell
+$ docker run -d --name nginx1 -p 8080:80 registry.adinusa.id/btacademy/nginx:latest
+```
 
-`$ docker run -d --name nginx1 -p 8080:80 registry.adinusa.id/btacademy/nginx:latest
-`
+```powershell
+$ docker run -d --name nginx2 -p 8081:80 registry.adinusa.id/btacademy/nginx:latest
+```
 
-`$ docker run -d --name nginx2 -p 8081:80 registry.adinusa.id/btacademy/nginx:latest
-`
+![Run Nginx on Port 8080 and 8081](../../images/2/lab2.3/run_8080_8081.png)
 
-
-<p align="left">
-    <img src="../../images/2/lab2.3/run_8080_8081.png" width="100%" alt="Search Redis" />
-</p>
-
-</details>
-
-<details>
-<summary><h3 style="display: inline;">2. Check Nginx Output on Container</h3></summary>
+#### 2. Check Nginx Output on Container
 
 run `curl localhost:8080` and `curl localhost:8081`
 
+![Curl Nginx on Port 8080 and 8081](../../images/2/lab2.3/curl_8080_8081.png)
 
-<p align="left">
-    <img src="../../images/2/lab2.3/curl_8080_8081.png" width="100%" alt="Search Redis" />
-</p>
-</details>
-
-
-<details>
-<summary><h3 style="display: inline;">3. Accessing Container</h3></summary>
+#### 3. Accessing Container
 
 run `docker exec -it nginx2 /bin/bash`
 
-
-<p align="left">
-    <img src="../../images/2/lab2.3/curl_8080_8081.png" width="100%" alt="Search Redis" />
-</p>
+![Access Container Nginx2](../../images/2/lab2.3/curl_8080_8081.png)
 
 `docker exec` : Menjalankan perintah baru di dalam container yang sudah berjalan (berbeda dengan docker run yang membuat container baru).
 
@@ -51,21 +36,13 @@ run `docker exec -it nginx2 /bin/bash`
 
 `/bin/bash` : Program shell yang dijalankan di dalam container untuk menerima perintah Anda.
 
-</details>
-
-<details>
-<summary><h3 style="display: inline;">4. Update and Install Editor on the Container</h3></summary>
+#### 4. Update and Install Editor on the Container
 
 root@87a62505c715:/# `apt-get update -y && apt-get install nano -y`
 
 [USER]@[CONTAINER_ID]:/#
 
-</details>
-
-
-<details>
-<summary><h3 style="display: inline;">5. Edit index.html and Move index.html to Default Directory Nginx</h3></summary>
-
+#### 5. Edit index.html and Move index.html to Default Directory Nginx
 
 create file with run `nano index.html`
 
@@ -73,91 +50,63 @@ insert text inside `index.html`
 
 move file to default nginx documentation root location `mv index.html /usr/share/nginx/html`
 
+![Move index.html to Nginx Root](../../images/2/lab2.3/mv_index_to_root.png)
 
-<p align="left">
-    <img src="../../images/2/lab2.3/mv_index_to_root.png" width="100%" alt="Search Redis" />
-</p>
-
-</details>
-
-<details>
-<summary><h3 style="display: inline;">6. Restart Nginx Service and Rerun the Container</h3></summary>
+#### 6. Restart Nginx Service and Rerun the Container
 
 REMEMBER TO RUN `service nginx restart` INSIDE CONTAINER, because nginx is exist in docker container not host (VM)
 
 then run `docker start nginx2` to rerun container
 
+![Restart Nginx and Rerun Container](../../images/2/lab2.3/restart_rerun.png)
 
-<p align="left">
-    <img src="../../images/2/lab2.3/restart_rerun.png" width="100%" alt="Search Redis" />
-</p>
+#### 7. Check nginx output on containers.
 
-</details>
-
-### 7. Check nginx output on containers.
-
-```
+```powershell
 $ curl localhost:8080      #nginx1
 $ curl localhost:8081      #nginx2
 ```
 
-<p align="left">
-    <img src="../../images/2/lab2.3/curl_8080_8081_2.png" width="100%" alt="Search Redis" />
-</p>
+![Curl Nginx Output After Change](../../images/2/lab2.3/curl_8080_8081_2.png)
 
 _second output had diverent output because service `nginx2` is deployed with new `index.html` file_
 
+#### 8. Display a description of the container <container_name>.
 
-### 8. Display a description of the container <container_name>.
-
-```
+```powershell
 $ docker inspect nginx1
 $ docker inspect nginx2
 ```
 
+#### 9. Display the log content in the container.
 
-### 9. Display the log content in the container.
-
-```
+```powershell
 $ docker logs nginx1
 $ docker logs nginx2
 ```
 
-### 10. Displays the live resources used in the container.
+#### 10. Displays the live resources used in the container.
 
-```
+```powershell
 $ docker stats nginx1
 $ docker stats nginx2
 ```
 
-### 11. Displays running process in the container.
+#### 11. Displays running process in the container.
 
-```
+```powershell
 $ docker top nginx1
 $ docker top nginx2
 ```
 
----
 ## Practice 04
 
+#### 1. Pull Image Ubuntu form Harbor, Run and Exit
 
-<details>
-<summary><h3 style="display: inline;">1. Pull Image Ubuntu form Harbor, Run and Exit</h3></summary>
+![Pull Run Exit Ubuntu](../../images/2/lab2.3/pull_run_exit.png)
 
-<p align="left">
-    <img src="../../images/2/lab2.3/pull_run_exit.png" width="100%" alt="Search Redis" />
-</p>
-
-</details>
-
-<details>
-<summary><h3 style="display: inline;">2. Run the ubuntu container and delete it when exiting the container</h3></summary>
+#### 2. Run the ubuntu container and delete it when exiting the container
 
 _docker automatically delete it when user exit the container_
 
-<p align="left">
-    <img src="../../images/2/lab2.3/run_auto_delete.png" width="100%" alt="Search Redis" />
-</p>
-
-</details>
-
+![Run Auto Delete Ubuntu](../../images/2/lab2.3/run_auto_delete.png)

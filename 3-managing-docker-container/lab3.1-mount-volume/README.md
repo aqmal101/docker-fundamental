@@ -1,53 +1,28 @@
 # Lab 3.1: Mount Volume
 
-<details>
-<summary>
-<h3 style="display:inline">1. Create Working Directory</h3>
-</summary>
+> Execute in Node1
+
+#### 1. Create Working Directory
 
 - Move to home directory
 - Create Directory
 - Move to directory that was created
 
-<p align="left">
-    <img src="../../images/3/lab3.1/create_directory.png" width="100%" alt="Search Redis" />
-</p>
+![Create Working Directory](../../images/3/lab3.1/create_directory.png)
 
-</details>
-
-<details>
-<summary>
-<h3 style="display:inline">2. Create file and container for data volume with name my-volume.
-</h3>
-</summary>
-
+#### 2. Create file and container for data volume with name my-volume.
 
 - Create 10 empty files named file-1 to file-10 in the current directory
 - Create a container and volume without running the container
 - Copy file to container
 
+![Create Data Volume my-volume](../../images/3/lab3.1/create_volume.png)
 
-
-<p align="left">
-    <img src="../../images/3/lab3.1/create_volume.png" width="100%" alt="Search Redis" />
-</p>
-
-</details>
-
-<details>
-<summary>
-<h3 style="display:inline">3. Running a container and mounting the volume.
-</h3>
-</summary>
+#### 3. Running a container and mounting the volume.
 
 `volumes-from my-volume`: Menyalin seluruh konfigurasi volume/mount dari container bernama my-volume (seperti anonymous volume pada /my-volume yang dibuat sebelumnya) ke container ubuntu yang baru dijalankan—sehingga keduanya mengakses ruang penyimpanan yang sama.
 
-
-<p align="left">
-    <img src="../../images/3/lab3.1/run_volume.png" width="100%" alt="Search Redis" />
-</p>
-
-</details>
+![Run Container with Volume Mount](../../images/3/lab3.1/run_volume.png)
 
 ## Troubleshooting
 
@@ -76,10 +51,3 @@
    docker logs <nama_container>
    ```
 2. Pastikan owner direktori volume di host dapat diakses oleh user di container.
-
-
-
-
-
-
-
