@@ -6,25 +6,25 @@
 
 _i choose dockerhub_
 
-![Search Redis Image](../../images/2/lab2.2/search-redis.png)
+![Search Redis Image](../../images/2/lab2.2/search_redis.png)
 
 #### 2. Running Image Redis
 
 a) Run container foreground
 
-![Run Docker Foreground](../../images/2/lab2.2/docker-run-foreground.png)
+![Run Docker Foreground](../../images/2/lab2.2/docker_run_foreground.png)
 
 b) Run container in background (without and with name)
 
-![Run Docker Background](../../images/2/lab2.2/docker-run-background.png)
+![Run Docker Background](../../images/2/lab2.2/docker_run_background.png)
 
 #### 3. Display Running Container
 
-![Display Running Container](../../images/2/lab2.2/display-running-container.png)
+![Display Running Container](../../images/2/lab2.2/display_running_container.png)
 
 #### 4. Display All Docker Container
 
-![Display All Container](../../images/2/lab2.2/display-all-container.png)
+![Display All Container](../../images/2/lab2.2/display_all_container.png)
 
 #### 5. Display Container Description
 
@@ -242,19 +242,19 @@ student@pod-aqmal101-node01:~$ docker inspect redis1
 
 run `docker logs CONTAINER_NAME/CONTAINER_ID`
 
-![Display Docker Logs](../../images/2/lab2.2/display-docker-logs.png)
+![Display Docker Logs](../../images/2/lab2.2/display_docker_logs.png)
 
 #### 7. Display Live Stream Resource Used of Docker Container
 
 run `docker stats CONTAINER_NAME/CONTAINER_ID`
 
-![Docker Stats](../../images/2/lab2.2/docker-stats.png)
+![Docker Stats](../../images/2/lab2.2/docker_stats.png)
 
 #### 8. Display Running Process of Docker Container & Shutdown
 
 run `docker top CONTAINER_NAME/CONTAINER_ID`
 
-![Docker Top Stop](../../images/2/lab2.2/docker-top-stop.png)
+![Docker Top Stop](../../images/2/lab2.2/docker_top_stop.png)
 
 ## Practice 2
 
