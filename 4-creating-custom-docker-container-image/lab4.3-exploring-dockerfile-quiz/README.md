@@ -30,12 +30,13 @@ COPY mywebsite /usr/share/nginx/html
 ![docker build to create image](../../images/4/lab4.3/docker_build.png)
 
 #### 5. Run container with image latihan-quiz01-image, expose port 80, and named quiz01.
-> set port 80 to container and randomly pick port
+> set port 80 to container and 80 to host
 
 ![docker run](../../images/4/lab4.3/docker_run.png)
 
 #### 6. Test browsing, make sure the display is not the nginx default web.
+> browing test with 10.10.10.11 (node01 IP) with default port (80)
+
 ![browsing test](../../images/4/lab4.3/browsing_test.png)
 
-> browser display static website from repo successfuly
 
