@@ -1,7 +1,7 @@
 # Lab 4.1: Exploring Dockerfile
 
 ## Introduction
-> Execute in Node1
+> Execute in Node01
 
 ## Dockerfile (practice 01)
 

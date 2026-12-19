@@ -50,7 +50,7 @@ Here's what you need to do before moving on to the next stage:
 2. The console will then open and login
 3. Edit `/etc/netplan/50-cloud-init.yaml` replace as below
 
-![Konfigurasi 50-cloud-init.yaml Node1](../../images/1/lab1/50-cloud-init-yaml-node1.png)
+![Konfigurasi 50-cloud-init.yaml Node01](../../images/1/lab1/50-cloud-init-yaml-Node01.png)
 
 4. Use the **`sudo netplan apply`** command to apply the latest network configuration, then Verify with the **`ip a`** command.
 5. Change **hostname**
@@ -62,7 +62,7 @@ Here's what you need to do before moving on to the next stage:
 2. The console will then open and login
 3. Edit **`/etc/netplan/50-cloud-init.yaml`** replace as below
 
-![Konfigurasi 50-cloud-init.yaml Node2](../../images/1/lab1/50-cloud-init-yaml-node2.png)
+![Konfigurasi 50-cloud-init.yaml Node02](../../images/1/lab1/50-cloud-init-yaml-Node02.png)
 
 4. Use the **`sudo netplan apply`** command to apply the latest network configuration, then Verify with the **`ip a`** command.
 5. Change **hostname**

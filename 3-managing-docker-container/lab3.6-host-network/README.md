@@ -1,6 +1,6 @@
 # Lab 3.6: Host Network
 
-> Execute in Node1
+> Execute in Node01
 
 #### 1. Run the container from the nginx image with the network host.
 

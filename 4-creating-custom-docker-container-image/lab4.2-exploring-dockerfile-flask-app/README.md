@@ -1,6 +1,6 @@
 # Lab 4.2: Exploring Dockerfile (Flask Apps)
 
-> Execute in Node1
+> Execute in Node01
 
 ## Dockerfile (practice 03)
 

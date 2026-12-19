@@ -1,6 +1,6 @@
 # Lab 3.3: Mount Volume with Read-only Mode
 
-> Execute in Node1
+> Execute in Node01
 
 #### 1. Create docker volume
 

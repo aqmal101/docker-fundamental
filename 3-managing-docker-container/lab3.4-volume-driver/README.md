@@ -1,6 +1,6 @@
 # Lab 3.4: Volume Driver
 
-> Execute in Node2
+> Execute in Node02
 
 > Note: If there is a [username], change it to your username. If there is [X] in the IP is the attendance number.
 
@@ -15,7 +15,7 @@ $ echo "Hello Adinusa!" > /share/index.html
 
 ![Create Directory /share](../../images/3/lab3.4/create_dir.png)
 
-> Execute in Node1
+> Execute in Node01
 
 #### 2. Instal plugin sshfs and set plugin sshfs.
 

@@ -1,6 +1,6 @@
 # Lab 3.5: Default Bridge Network
 
-> Execute in Node1
+> Execute in Node01
 
 #### 1. Display a list of networks on the current docker network.
 

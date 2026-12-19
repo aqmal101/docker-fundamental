@@ -1,6 +1,6 @@
 # Lab 3.1: Mount Volume
 
-> Execute in Node1
+> Execute in Node01
 
 #### 1. Create Working Directory
 

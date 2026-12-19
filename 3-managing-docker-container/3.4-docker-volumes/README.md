@@ -44,7 +44,7 @@ This example specifies a SSH password, but if the two hosts have shared keys con
 
 ```powershell
 $ docker volume create --driver vieux/sshfs \
-  -o sshcmd=test@node2:/home/test \
+  -o sshcmd=test@Node02:/home/test \
   -o password=testpassword \
   sshvolume
 ```
@@ -56,7 +56,7 @@ This example specifies a SSH password, but if the two hosts have shared keys con
 $ docker run -d \
   --name sshfs-container \
   --volume-driver vieux/sshfs \
-  --mount src=sshvolume,target=/app,volume-opt=sshcmd=test@node2:/home/test,volume-opt=password=testpassword \
+  --mount src=sshvolume,target=/app,volume-opt=sshcmd=test@Node02:/home/test,volume-opt=password=testpassword \
   nginx:latest
 ```
 

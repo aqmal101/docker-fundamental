@@ -1,6 +1,6 @@
 # Lab 5.1: Using Docker Compose
 
-> Execute in Node1 and Node2
+> Execute in Node01 and Node02
 
 ### Install Compose
 
@@ -16,16 +16,16 @@ $ sudo curl -sL https://github.com/docker/compose/releases/download/${VERSION}/d
 $ sudo chmod 755 $DESTINATION
 ```
 
-![Download and install docker compose](../../images/5/lab5.1/compose_install_node1.png)
-![Download and install docker compose](../../images/5/lab5.1/compose_install_node2.png)
+![Download and install docker compose](../../images/5/lab5.1/compose_install_Node01.png)
+![Download and install docker compose](../../images/5/lab5.1/compose_install_Node02.png)
 
 #### 2. Test installation Compose.
 
 ```powershell
 docker-compose --version
 ```
-![Docker compose version](../../images/5/lab5.1/compose_version_node1.png)
-![Docker compose version](../../images/5/lab5.1/compose_version_node2.png)
+![Docker compose version](../../images/5/lab5.1/compose_version_Node01.png)
+![Docker compose version](../../images/5/lab5.1/compose_version_Node02.png)
 
 > Execute in Node01
 
