@@ -28,9 +28,9 @@ The goal is to develop a solid understanding of containerization and learn how D
 | 04 | Creating Custom Docker Container Image | Done |
 | 05 | Docker Compose | Done |
 | 06 | Docker Continous Integration (CI) | Done |
-| 07 | Docker Swarm & Portainer | In Progress |
-| 08 | Logging Driver | Planned |
-| 09 | Health Check | Planned |
+| 07 | Docker Swarm & Portainer | Done |
+| 08 | Logging Driver | Done |
+| 09 | Health Check | In Progress |
 | 10 | Security | Planned |
 | 11 | Storage Driver | Planned |
 | 12 | Logging and Error Handling | Planned |
