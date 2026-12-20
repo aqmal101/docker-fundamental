@@ -14,8 +14,8 @@ http://10.10.10.11:9000
 - Click Containers -> + Add Container
 ![add container](../../images/7/lab7.5/click_containers.png)
 - Fill the name Column with [username]-web
-- Fill the Image Coloumn with nginx:latest
-- Click Publish a new network port -> Fill host coloumn 8080 and container coloumn 80
+- Fill the Image column with nginx:latest
+- Click Publish a new network port -> Fill host column 8080 and container column 80
 - Node pod-username-node02
 - Click Deploy the Container
 ![deploy container](../../images/7/lab7.5/create_container.png)
