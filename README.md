@@ -95,17 +95,9 @@ docker-fundamentals/
 └── images/
 ```
 
-## Documentation Approach
+## Topic Guides
 
-Each topic may include:
-
-- **Learning Objectives:** What I aim to understand.
-- **Key Concepts:** Important concepts and explanations.
-- **Commands Reference:** Useful Docker commands and examples.
-- **Hands-on Practice:** Practical exercises and implementation steps.
-- **Expected vs. Actual Results:** Observations from practical exercises.
-- **Troubleshooting:** Errors encountered, their causes, and solutions.
-- **Key Takeaways:** What I learned from each topic.
+Ringkasan tujuan belajar, konsep, perintah, praktik, dan troubleshooting untuk semua bab tersedia di [Topic Guides](./topic-guides/README.md). Folder bab tetap menjadi sumber utama untuk catatan rinci, langkah lab, screenshot, dan hasil praktik.
 
 ## Learning Outcomes
 
