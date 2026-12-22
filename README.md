@@ -32,7 +32,7 @@ The goal is to develop a solid understanding of containerization and learn how D
 | 08 | Logging Driver | Done |
 | 09 | Health Check | Done |
 | 10 | Security | Done |
-| 11 | Storage Driver | Planned |
+| 11 | Storage Driver | Done |
 | 12 | Logging and Error Handling | Planned |
 | 13 | Lab Challenge | Planned |
 
