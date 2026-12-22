@@ -30,8 +30,8 @@ The goal is to develop a solid understanding of containerization and learn how D
 | 06 | Docker Continous Integration (CI) | Done |
 | 07 | Docker Swarm & Portainer | Done |
 | 08 | Logging Driver | Done |
-| 09 | Health Check | In Progress |
-| 10 | Security | Planned |
+| 09 | Health Check | Done |
+| 10 | Security | Done |
 | 11 | Storage Driver | Planned |
 | 12 | Logging and Error Handling | Planned |
 | 13 | Lab Challenge | Planned |
