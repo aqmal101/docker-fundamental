@@ -38,7 +38,7 @@ $ sudo du -sh /var/lib/docker/vfs/dir/
 ![image](../../images/11/lab11.1/sudo_du_ls.png)
 
 --- 
-# Practice Overview
+# Practice Summary
 
 #### 1. Fungsi storage driver `vfs`
 Docker menggunakan storage driver untuk mengelola lapisan filesystem (filesystem layers) pada image dan container.

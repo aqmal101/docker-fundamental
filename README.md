@@ -34,7 +34,7 @@ The goal is to develop a solid understanding of containerization and learn how D
 | 10 | Security | Done |
 | 11 | Storage Driver | Done |
 | 12 | Logging and Error Handling | Done |
-| 13 | Lab Challenge | Planned |
+| 13 | Lab Challenge | Done |
 
 *The roadmap will be adjusted according to the actual course materials and practical exercises.*
 

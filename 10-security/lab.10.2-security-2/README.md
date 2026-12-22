@@ -146,7 +146,7 @@ rm -f db_pass.tx
 ```
 ![image](../../images/10/lab10.2/rm_container_file.png)
 
-# Configuration Overview
+# Configuration Summary
 Ringkasan keseluruhan konfigurasi
 Secara keseluruhan, konfigurasi ini menerapkan beberapa lapisan keamanan:
 
