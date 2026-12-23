@@ -1,8 +1,8 @@
 # Docker Fundamentals — Topic Guides
 
-Panduan ini merangkum tujuan belajar, konsep, perintah, praktik, hasil yang diharapkan, troubleshooting, dan takeaways dari setiap bab. Folder bab tetap menjadi sumber utama untuk catatan rinci, langkah lab, screenshot, dan hasil praktik.
+This guide summarizes the learning objectives, concepts, commands, exercises, expected outcomes, troubleshooting, and key takeaways for each chapter. The chapter folders remain the primary resource for detailed notes, lab steps, screenshots, and exercise results.
 
-> Hasil yang disebutkan di sini adalah ekspektasi, bukan klaim bahwa semua latihan telah dijalankan. Catat hasil aktual dan perbedaan yang ditemukan di catatan lab masing-masing.
+> The outcomes mentioned here are expectations, not a guarantee that all exercises have been executed. Please record your actual results and any discrepancies encountered in your individual lab notes.
 
 ## 01 — Introduction to Containers
 

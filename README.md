@@ -97,7 +97,7 @@ docker-fundamentals/
 
 ## Topic Guides
 
-Ringkasan tujuan belajar, konsep, perintah, praktik, dan troubleshooting untuk semua bab tersedia di [Topic Guides](./topic-guides/README.md). Folder bab tetap menjadi sumber utama untuk catatan rinci, langkah lab, screenshot, dan hasil praktik.
+The summaries below are a guide to the chapter folders, based on their names is available on [Topic Guides](./topic-guides/README.md). Add the course-specific material, commands, actual outputs, and troubleshooting findings to each chapter as the work is completed.
 
 ## Learning Outcomes
 
